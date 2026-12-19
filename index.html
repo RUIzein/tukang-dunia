@@ -93,6 +93,32 @@
   .invItem div{font-size:10px;font-weight:700;color:#1c1c1c;line-height:1.15;margin-top:2px}
   .invItem:hover{background:#a8c68a}
   .hint{font-size:13px;color:#444;text-align:center;margin:10px 0 0;line-height:1.5}
+  #craftList{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .craftRow{display:flex;align-items:center;gap:10px;background:#8b8b8b;border:2px solid #555;
+    box-shadow:inset 0 0 0 2px #c9c9c9;padding:6px 8px;text-align:left}
+  .craftRow img{width:40px;height:40px;flex:none}
+  .craftRow .cInfo{flex:1;min-width:0}
+  .craftRow .cName{font-weight:700;font-size:14px;color:#1c1c1c}
+  .craftRow .cNeed{font-size:12px;color:#333;line-height:1.35}
+  .craftRow button{flex:none;cursor:pointer;border:2px solid #000;color:#fff;font:700 13px system-ui,sans-serif;
+    padding:9px 12px;background:linear-gradient(#69b73e,#4e9429 45%,#3d7a1f);text-shadow:1px 1px 0 rgba(0,0,0,.55)}
+  .craftRow button:disabled{background:linear-gradient(#8b8b8b,#6f6f6f);opacity:.55;cursor:not-allowed}
+  .panel h3{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;margin:16px 0 4px;text-align:center;color:#2b2b2b}
+  #craftArea{display:flex;align-items:center;justify-content:center;gap:14px;margin:8px 0 4px;flex-wrap:wrap}
+  #craftGrid{display:grid;grid-template-columns:repeat(3,54px);gap:4px}
+  .craftCell{width:54px;height:54px;background:#8b8b8b;border:2px solid #555;box-shadow:inset 0 0 0 2px #c9c9c9;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .craftCell img{width:44px;height:44px;pointer-events:none}
+  .craftCell:hover{background:#a8c68a}
+  #craftArrow{font-size:30px;font-weight:700;color:#2b2b2b}
+  #craftResult{width:68px;height:68px;background:#8b8b8b;border:3px solid #555;box-shadow:inset 0 0 0 2px #e8e8e8;
+    cursor:pointer;position:relative;display:flex;align-items:center;justify-content:center;padding:0}
+  #craftResult img{width:54px;height:54px;pointer-events:none}
+  #craftResult .cnt{position:absolute;right:4px;bottom:1px;color:#fff;font:700 15px ui-monospace,monospace;text-shadow:1px 1px 0 #000}
+  #craftResult.ready{background:#7fae56}
+  #craftBrush{font-size:13px;font-weight:700;color:#2b2b2b;text-align:center}
+  #btnCraftClear{cursor:pointer;border:2px solid #000;color:#fff;font:700 12px system-ui,sans-serif;padding:7px 10px;
+    background:linear-gradient(#8b8b8b,#6f6f6f 45%,#5c5c5c);text-shadow:1px 1px 0 rgba(0,0,0,.55)}
   #deathScreen h1{font-family:ui-monospace,Menlo,Consolas,monospace;color:#ff4040;font-size:clamp(26px,7vw,46px);text-shadow:4px 4px 0 #400;margin:0 0 10px}
   #errBox{position:fixed;left:10px;right:10px;bottom:10px;z-index:99;background:#7a1010;color:#fff;padding:10px 14px;font:600 13px ui-monospace,monospace}
   @media (max-width:640px){
@@ -175,11 +201,14 @@
       <tr><td>Hancurkan blok</td><td>Tahan klik kiri · HP: tahan tombol ⛏</td></tr>
       <tr><td>Pasang blok</td><td>Klik kanan · HP: tombol 🧱</td></tr>
       <tr><td>Pilih blok</td><td><kbd>1</kbd>–<kbd>9</kbd>, scroll mouse, atau tap hotbar</td></tr>
-      <tr><td>Inventory</td><td><kbd>E</kbd> — klik blok untuk masuk ke slot terpilih</td></tr>
+      <tr><td>Inventory + Crafting</td><td><kbd>E</kbd> — klik blok/alat untuk masuk ke slot terpilih. Di bawahnya ada <b>Crafting</b>: papan dari log, stik, lalu beliung/kapak/sekop/pedang kayu &amp; batu.</td></tr>
+      <tr><td>Ambil item</td><td>Blok yang dihancurkan menjatuhkan item melayang — dekati, item terbang ke kamu dan masuk inventory (bertumpuk/stack).</td></tr>
+      <tr><td>Pukul hewan / zombie</td><td>Klik kiri ke arah hewan atau zombie. Pedang lebih sakit! Daging &amp; apel: pilih di hotbar lalu klik kanan untuk makan.</td></tr>
+      <tr><td>Malam hari</td><td>Di Survival, zombie muncul malam hari dan mengejarmu. Bertahan sampai pagi — zombie terbakar saat matahari terbit! 🧟</td></tr>
       <tr><td>Jeda / suara</td><td><kbd>Esc</kbd> / <kbd>M</kbd></td></tr>
       <tr><td>Grafis</td><td>Tombol <b>Grafis: HD / Sedang / Ringan</b> di menu utama &amp; jeda. HD = tekstur detail, bayangan lembut, resolusi penuh. Ringan untuk HP lemah supaya tetap lancar.</td></tr>
     </table>
-    <p class="hint">Mode <b>Survival</b>: blok yang dihancurkan masuk inventory, hati berkurang kalau jatuh dari tinggi, perut makin lapar. Hati-hati: menghancurkan <b>TNT</b> akan menyalakannya! 🧨<br>
+    <p class="hint">Mode <b>Survival</b>: hancurkan pohon → buat papan &amp; stik → crafting beliung kayu → gali batu → alat batu → cari berlian. Hati berkurang kalau jatuh, perut makin lapar, malam ada zombie. Hati-hati: menghancurkan <b>TNT</b> akan menyalakannya! 🧨<br>
     Dunia tersimpan otomatis di perangkat ini (di aplikasi Mac/APK) dan dimuat lagi saat game dibuka. Kamu juga bisa simpan ke file lewat menu jeda, lalu muat lagi kapan pun.</p>
     <div class="menuCol" style="width:100%;margin-top:14px"><button class="mcBtn primary" id="btnHelpBack">Kembali</button></div>
   </div>
@@ -210,6 +239,16 @@
   <div class="panel">
     <h2>INVENTORY</h2>
     <div id="invGrid"></div>
+    <h3>🛠 CRAFTING 3×3 (MEJA KERJA)</h3>
+    <p class="hint" style="margin-top:2px">Klik bahan di inventory di atas, lalu klik kotak grid untuk menyusun pola seperti Minecraft. Hasil muncul di kanan — klik hasilnya untuk membuat. Atau tekan <b>Pola</b> pada resep di bawah.</p>
+    <div id="craftBrush">Bahan terpilih: Batang Kayu</div>
+    <div id="craftArea">
+      <div id="craftGrid"></div>
+      <div id="craftArrow">➜</div>
+      <button id="craftResult" title="Klik untuk membuat" aria-label="Hasil crafting"></button>
+      <button id="btnCraftClear">Kosongkan</button>
+    </div>
+    <div id="craftList"></div>
     <p class="hint" id="invHint">Klik blok untuk memasukkannya ke slot hotbar yang sedang dipilih.</p>
     <div class="menuCol" style="width:100%;margin-top:12px"><button class="mcBtn primary" id="btnInvClose">Tutup (E)</button></div>
   </div>
@@ -242,7 +281,7 @@ function mulberry(seed){var s=seed>>>0;return function(){s=(s+0x6D2B79F5)>>>0;va
 /* ---------- Blok ---------- */
 var B={AIR:0,GRASS:1,DIRT:2,STONE:3,COBBLE:4,PLANKS:5,LOG:6,LEAVES:7,SAND:8,GLASS:9,BRICK:10,
   GLOW:11,TNT:12,SNOW:13,BEDROCK:14,GRAVEL:15,SANDSTONE:16,COAL:17,IRON:18,GOLD:19,DIAMOND:20,
-  FLOWER:21,TALLGRASS:22,WATER:23,STONEBRICK:24,BOOK:25,PUMPKIN:26,ICE:27};
+  FLOWER:21,TALLGRASS:22,WATER:23,STONEBRICK:24,BOOK:25,PUMPKIN:26,ICE:27,CRAFT:28};
 var BLOCKS={};
 function defBlock(id,name,tiles,opt){opt=opt||{};BLOCKS[id]={id:id,name:name,top:tiles[0],side:tiles[1],bottom:tiles[2]||tiles[1],
   hard:opt.hard!=null?opt.hard:0.6,solid:opt.solid!==false,opaque:opt.opaque!==false,color:opt.color||0x888888,
@@ -274,12 +313,13 @@ defBlock(B.STONEBRICK,"Bata Batu",["stonebrick","stonebrick"],{hard:1.6,color:0x
 defBlock(B.BOOK,"Rak Buku",["planks","books"],{hard:.9,color:0x9a6a45,sound:"wood"});
 defBlock(B.PUMPKIN,"Labu",["pumpkin_top","pumpkin_side"],{hard:.7,color:0xd9821e,sound:"wood"});
 defBlock(B.ICE,"Es",["ice","ice"],{hard:.5,color:0xaadcf2,opaque:false,sound:"glass"});
+defBlock(B.CRAFT,"Meja Crafting",["craft_top","craft_side","planks"],{hard:.9,color:0xa9824a,sound:"wood"});
 
 /* ---------- Tekstur prosedural (atlas) ---------- */
-var TILE=64,ATLAS_COLS=8,TILES={},tileCanvases={};
+var TILE=128,ATLAS_COLS=8,TILES={},tileCanvases={};
 var atlasCanvas=document.createElement("canvas");atlasCanvas.width=ATLAS_COLS*TILE;atlasCanvas.height=ATLAS_COLS*TILE;
 var actx=atlasCanvas.getContext("2d");
-var TILE_SRC=64; /* tekstur HD: tiap tile digambar 64x64 (desain 16x16 + detail halus) */
+var TILE_SRC=128; /* tekstur Ultra HD: tiap tile 128x128 (desain 16x16 + detail halus per blok) */
 function makeTile(name,painter){
   var idx=Object.keys(TILES).length;TILES[name]=idx;
   var c=document.createElement("canvas");c.width=c.height=TILE_SRC;var g=c.getContext("2d");
@@ -300,6 +340,71 @@ function makeTile(name,painter){
   px=function(x,y,col){g.restore();rawPx(x,y,col);g.save();g.scale(S,S)};
   painter(g,px,fill,rnd);
   g.restore();
+  /* --- detail halus khas tiap blok (lapisan HD di atas desain 16x16) --- */
+  (function(){
+    var T=TILE_SRC;
+    function dots(cols,n,rMin,rMax){for(var i=0;i<n;i++){g.fillStyle=cols[Math.floor(rnd()*cols.length)];
+      g.beginPath();g.arc(rnd()*T,rnd()*T,rMin+rnd()*(rMax-rMin),0,6.29);g.fill()}}
+    function cracks(n,col){g.strokeStyle=col;g.lineWidth=1.1;
+      for(var i=0;i<n;i++){var x=rnd()*T,y=rnd()*T;g.beginPath();g.moveTo(x,y);
+        for(var k=0;k<5;k++){x+=(rnd()-0.5)*34;y+=(rnd()-0.5)*34;g.lineTo(x,y)}g.stroke()}}
+    function grainLines(n,col){g.strokeStyle=col;g.lineWidth=1;
+      for(var i=0;i<n;i++){var y=rnd()*T;g.beginPath();g.moveTo(0,y);
+        for(var x=0;x<=T;x+=16)g.lineTo(x,y+Math.sin(x*0.08+i)*2.2);g.stroke()}}
+    function sparkles(n,col){g.strokeStyle=col;g.lineWidth=1.4;
+      for(var i=0;i<n;i++){var x=6+rnd()*(T-12),y=6+rnd()*(T-12),r=2.5+rnd()*3.5;
+        g.beginPath();g.moveTo(x-r,y);g.lineTo(x+r,y);g.moveTo(x,y-r);g.lineTo(x,y+r);g.stroke()}}
+    if(name==="grass_top"||name==="tallgrass"){
+      for(var i=0;i<150;i++){var bx=rnd()*T,by=rnd()*T;
+        g.strokeStyle=rnd()<0.5?"rgba(140,225,90,.55)":"rgba(40,110,25,.5)";g.lineWidth=1.3;
+        g.beginPath();g.moveTo(bx,by);g.lineTo(bx+(rnd()-0.5)*5,by-4-rnd()*6);g.stroke()}
+      dots(["rgba(255,255,200,.35)"],10,0.8,1.6);
+    }else if(name==="dirt"||name==="grass_side"||name==="snow_side"){
+      dots(["rgba(60,38,20,.35)","rgba(190,150,105,.35)","rgba(120,85,50,.4)"],90,1,3);
+    }else if(name==="stone"||name==="cobble"||name==="stonebrick"||name==="brick"||name==="bedrock"){
+      cracks(7,"rgba(30,30,30,.28)");cracks(4,"rgba(255,255,255,.16)");
+      dots(["rgba(0,0,0,.18)","rgba(255,255,255,.14)"],70,0.8,2.2);
+    }else if(name==="planks"||name==="craft_side"||name==="craft_top"||name==="books"){
+      grainLines(16,"rgba(110,78,40,.35)");grainLines(8,"rgba(215,180,120,.30)");
+      dots(["rgba(90,60,30,.5)"],7,1.6,2.6); /* mata kayu / paku */
+    }else if(name==="log_side"||name==="pumpkin_side"){
+      for(var vx=4;vx<T;vx+=9+Math.floor(rnd()*7)){
+        g.strokeStyle="rgba(40,26,12,.30)";g.lineWidth=2;
+        g.beginPath();g.moveTo(vx,0);
+        for(var vy=0;vy<=T;vy+=16)g.lineTo(vx+Math.sin(vy*0.06+vx)*2.4,vy);g.stroke()}
+      dots(["rgba(0,0,0,.22)","rgba(255,230,190,.16)"],60,0.8,2);
+    }else if(name==="log_top"){
+      g.strokeStyle="rgba(120,90,45,.55)";
+      for(var rr=8;rr<T/2;rr+=7+rnd()*4){g.lineWidth=1.6;g.beginPath();
+        g.arc(T/2+(rnd()-0.5)*4,T/2+(rnd()-0.5)*4,rr,0,6.29);g.stroke()}
+    }else if(name==="leaves"){
+      dots(["rgba(150,230,110,.5)","rgba(20,60,15,.55)","rgba(90,180,60,.5)"],130,1.5,4);
+      sparkles(8,"rgba(200,255,170,.5)");
+    }else if(name==="sand"||name==="sandstone_top"||name==="sandstone_side"||name==="gravel"){
+      dots(["rgba(150,130,80,.4)","rgba(255,250,220,.45)","rgba(110,95,70,.35)"],160,0.7,1.8);
+    }else if(name==="glass"||name==="ice"){
+      g.fillStyle="rgba(255,255,255,.20)";
+      g.beginPath();g.moveTo(T*0.12,T);g.lineTo(T*0.52,0);g.lineTo(T*0.72,0);g.lineTo(T*0.32,T);g.fill();
+      g.fillStyle="rgba(255,255,255,.12)";
+      g.beginPath();g.moveTo(T*0.55,T);g.lineTo(T*0.88,0);g.lineTo(T*0.98,0);g.lineTo(T*0.66,T);g.fill();
+      sparkles(5,"rgba(255,255,255,.75)");
+    }else if(name==="coal"||name==="iron"||name==="gold"||name==="diamond"||name==="glow"){
+      cracks(4,"rgba(30,30,30,.25)");sparkles(16,"rgba(255,255,255,.8)");
+      dots(["rgba(255,255,255,.35)"],26,0.8,2);
+    }else if(name==="water"){
+      g.strokeStyle="rgba(170,220,255,.5)";g.lineWidth=2;
+      for(var wi=0;wi<9;wi++){var wy=rnd()*T;g.beginPath();
+        for(var wx=0;wx<=T;wx+=8)g.lineTo(wx,wy+Math.sin(wx*0.09+wi*2)*3);g.stroke()}
+      sparkles(10,"rgba(220,245,255,.7)");
+    }else if(name==="snow_top"){
+      sparkles(22,"rgba(255,255,255,.9)");dots(["rgba(190,215,230,.4)"],40,1,2.6);
+    }else if(name.indexOf("tnt")===0){
+      for(var tx2=0;tx2<T;tx2+=16){g.fillStyle="rgba(0,0,0,.13)";g.fillRect(tx2,0,3,T);
+        g.fillStyle="rgba(255,255,255,.13)";g.fillRect(tx2+3,0,2,T)}
+    }else if(name==="flower"){
+      dots(["rgba(255,180,200,.6)"],14,1,2.4);
+    }
+  })();
   /* bercak cahaya/bayangan lembut + grain per piksel + bevel tepi = kesan HD */
   g.globalCompositeOperation="source-atop";
   for(var b=0;b<6;b++){
@@ -396,6 +501,15 @@ makeTile("pumpkin_side",function(g,px,fill,rnd){fill(["#d9821e","#cf7818","#e28c
 makeTile("pumpkin_top",function(g,px,fill,rnd){fill(["#d9821e","#cf7818"]);
   for(var i=0;i<16;i++){px(i,0,"#b86412");px(i,15,"#b86412");px(0,i,"#b86412");px(15,i,"#b86412")}
   for(var y=6;y<10;y++)for(var x=7;x<9;x++)px(x,y,"#5a6e2a")});
+makeTile("craft_top",function(g,px,fill,rnd){fill(["#b08a4f","#a9824a","#ba9257"]);
+  for(var i=0;i<16;i++){px(i,0,"#6e522c");px(i,15,"#6e522c");px(0,i,"#6e522c");px(15,i,"#6e522c")}
+  [5,10].forEach(function(l){for(var i=1;i<15;i++){px(i,l,"#7d5f33");px(l,i,"#7d5f33")}});
+  px(3,3,"#5c5c5c");px(12,12,"#5c5c5c");px(12,3,"#8a8a8a");px(3,12,"#8a8a8a")});
+makeTile("craft_side",function(g,px,fill,rnd){fill(["#a9824a","#9a7440","#b08a4f"]);
+  for(var i=0;i<16;i++){px(i,0,"#6e522c");px(i,15,"#6e522c");px(0,i,"#6e522c");px(15,i,"#6e522c")}
+  for(var y=3;y<9;y++)for(var x=3;x<8;x++)px(x,y,"#7d5f33");
+  px(4,4,"#c9c9c9");px(5,5,"#c9c9c9");px(6,6,"#8a6a42");px(7,7,"#8a6a42");
+  for(var y2=3;y2<13;y2++)for(var x2=10;x2<14;x2++)px(x2,y2,(x2+y2)%2?"#8f5044":"#b8a89c")});
 makeTile("ice",function(g,px,fill,rnd){fill(["#a8d8f0","#9fd0ea","#b4e0f4"]);
   for(var i=0;i<6;i++){var x=Math.floor(rnd()*12),y=Math.floor(rnd()*14);
     for(var d=0;d<4;d++)px(x+d,y+d,"#dff4fc")}speck(["#8fc4e4"],20,px,rnd)});
@@ -501,9 +615,9 @@ function generateWorld(seed){
 var isTouchDevice=("ontouchstart" in window)||navigator.maxTouchPoints>0;
 /* --- Kualitas grafis: HD / Sedang / Ringan (tersimpan di perangkat) --- */
 var GFX_PRESETS={
-  hd:    {label:"HD ✨",   prCap:2,   prFloor:1.25,shadow:2048,shadowRadius:42,shadows:true, fogNear:48,fogFar:118,aniso:8,ao:true, waterOpacity:0.74},
-  sedang:{label:"Sedang",  prCap:1.5, prFloor:1,   shadow:1024,shadowRadius:34,shadows:true, fogNear:40,fogFar:96, aniso:4,ao:true, waterOpacity:0.78},
-  ringan:{label:"Ringan ⚡",prCap:1,  prFloor:0.75,shadow:512, shadowRadius:26,shadows:false,fogNear:30,fogFar:74, aniso:1,ao:false,waterOpacity:0.82}
+  hd:    {label:"HD Ultra ✨",prCap:2,prFloor:1.25,shadow:4096,shadowRadius:48,shadows:true, fogNear:56,fogFar:145,aniso:16,ao:true, waterOpacity:0.72},
+  sedang:{label:"Sedang",  prCap:1.5, prFloor:1,   shadow:2048,shadowRadius:38,shadows:true, fogNear:44,fogFar:110,aniso:8,ao:true, waterOpacity:0.76},
+  ringan:{label:"Ringan ⚡",prCap:1,  prFloor:0.75,shadow:1024,shadowRadius:28,shadows:false,fogNear:32,fogFar:80, aniso:2,ao:false,waterOpacity:0.82}
 };
 var GFX_KEY="tukang-dunia-grafis-v1";
 var gfxMode=(function(){
@@ -556,12 +670,12 @@ var stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffffff,size
 scene.add(stars);
 var cloudGroup=new THREE.Group();scene.add(cloudGroup);var cloudMat=null;
 (function(){
-  var r=mulberry(777);cloudMat=new THREE.MeshLambertMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:0.32,transparent:true,opacity:0.78});var mat=cloudMat;
+  var r=mulberry(777);cloudMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.72});var mat=cloudMat;
   for(var i=0;i<26;i++){
     var cl=new THREE.Group(),n=2+Math.floor(r()*4);
     for(var j=0;j<n;j++){
       var m=new THREE.Mesh(new THREE.BoxGeometry(4+r()*7,0.7,3+r()*4),mat);
-      m.position.set(j*3.4-r()*2,0,r()*3-1.5);cl.add(m);
+      m.position.set(j*3.4-r()*2,0,r()*3-1.5);m.castShadow=true;cl.add(m);
     }
     cl.position.set(r()*110-24,29+r()*3,r()*110-24);
     cloudGroup.add(cl);
@@ -617,6 +731,7 @@ var waterMat=new THREE.MeshPhongMaterial({map:atlasTex,vertexColors:true,transpa
   shininess:140,specular:0xcfe6ff,emissive:0x0a2a66,emissiveIntensity:0.35,
   depthWrite:false,side:THREE.DoubleSide});
 var worldMesh=null,waterMesh=null;
+var CHUNK=16,chunkMeshes={}; /* mesh per chunk 16x16: edit blok hanya rebuild chunk itu */
 var FACES=[
   {dir:[1,0,0], shade:0.78, corners:[[1,1,0],[1,0,0],[1,1,1],[1,0,1]]},
   {dir:[-1,0,0],shade:0.78, corners:[[0,1,1],[0,0,1],[0,1,0],[0,0,0]]},
@@ -625,7 +740,7 @@ var FACES=[
   {dir:[0,0,1], shade:0.66, corners:[[0,1,1],[0,0,1],[1,1,1],[1,0,1]]},
   {dir:[0,0,-1],shade:0.66, corners:[[1,1,0],[1,0,0],[0,1,0],[0,0,0]]}
 ];
-function buildMeshes(){
+function buildChunkMesh(cx,cz){
   var pos=[],nor=[],uv=[],col=[],ind=[];
   var wpos=[],wnor=[],wuv=[],wcol=[],wind=[];
   var AO_CURVE=[0.48,0.67,0.85,1.0];
@@ -672,7 +787,8 @@ function buildMeshes(){
       uv.push(uvs[i][0],uvs[i][1]);col.push(0.95,0.95,0.95);}
     ind.push(base,base+2,base+1,base+1,base+2,base+3,base,base+1,base+2,base+1,base+3,base+2);
   }
-  for(var y=0;y<H;y++)for(var z=0;z<D;z++)for(var x=0;x<W;x++){
+  var x0=cx*CHUNK,z0=cz*CHUNK,x1=Math.min(W,x0+CHUNK),z1=Math.min(D,z0+CHUNK);
+  for(var y=0;y<H;y++)for(var z=z0;z<z1;z++)for(var x=x0;x<x1;x++){
     var id=world[idx(x,y,z)];if(id===B.AIR)continue;
     var def=BLOCKS[id];
     if(id===B.FLOWER||id===B.TALLGRASS){crossQuad(x,y,z,def.side,false);crossQuad(x,y,z,def.side,true);continue}
@@ -710,12 +826,25 @@ function buildMeshes(){
     if(shadow){m.castShadow=true;m.receiveShadow=true}
     return m;
   }
-  if(worldMesh){scene.remove(worldMesh);worldMesh.geometry.dispose()}
-  if(waterMesh){scene.remove(waterMesh);waterMesh.geometry.dispose()}
-  worldMesh=makeMesh(pos,nor,uv,col,ind,worldMat,true);
-  waterMesh=makeMesh(wpos,wnor,wuv,wcol,wind,waterMat,false);
-  waterMesh.renderOrder=2;
-  scene.add(worldMesh);scene.add(waterMesh);
+  var key=cx+","+cz,old=chunkMeshes[key];
+  if(old){scene.remove(old.w);old.w.geometry.dispose();scene.remove(old.wa);old.wa.geometry.dispose()}
+  var wm=makeMesh(pos,nor,uv,col,ind,worldMat,true);
+  var wam=makeMesh(wpos,wnor,wuv,wcol,wind,waterMat,false);
+  wam.renderOrder=2;wam.frustumCulled=false;
+  scene.add(wm);scene.add(wam);
+  chunkMeshes[key]={w:wm,wa:wam};
+  worldMesh=wm;waterMesh=wam;
+}
+function buildMeshes(){
+  for(var cz=0;cz<D/CHUNK;cz++)for(var cx=0;cx<W/CHUNK;cx++)buildChunkMesh(cx,cz);
+  refreshGlowLights();
+}
+/* rebuild hanya chunk di sekitar titik (x,z) sejauh radius r blok */
+function rebuildAround(x,z,r){
+  r=r||0;
+  var cx0=Math.max(0,Math.floor((x-r)/CHUNK)),cx1=Math.min(W/CHUNK-1,Math.floor((x+r)/CHUNK));
+  var cz0=Math.max(0,Math.floor((z-r)/CHUNK)),cz1=Math.min(D/CHUNK-1,Math.floor((z+r)/CHUNK));
+  for(var cz=cz0;cz<=cz1;cz++)for(var cx=cx0;cx<=cx1;cx++)buildChunkMesh(cx,cz);
   refreshGlowLights();
 }
 /* lampu untuk blok bercahaya terdekat */
@@ -784,12 +913,25 @@ function updateParticles(dt){
 
 /* hewan kotak yang berkeliaran */
 var animals=[];
+var noiseTexCache={};
+function noiseTexture(hex){
+  if(noiseTexCache[hex])return noiseTexCache[hex];
+  var c=document.createElement("canvas");c.width=c.height=64;var g=c.getContext("2d");
+  var col=new THREE.Color(hex),r=mulberry(hex);
+  for(var y=0;y<16;y++)for(var x=0;x<16;x++){
+    var f=0.82+r()*0.36;
+    g.fillStyle="rgb("+Math.min(255,col.r*255*f|0)+","+Math.min(255,col.g*255*f|0)+","+Math.min(255,col.b*255*f|0)+")";
+    g.fillRect(x*4,y*4,4,4);
+  }
+  var t=new THREE.CanvasTexture(c);t.magFilter=THREE.NearestFilter;t.colorSpace=THREE.SRGBColorSpace;
+  noiseTexCache[hex]=t;return t;
+}
 function makeAnimal(kind,x,z){
   var g=new THREE.Group();
   var bodyCol=kind==="pig"?0xf0a0b0:(kind==="sheep"?0xf2f2f2:0x8a6a4a);
   var headCol=kind==="pig"?0xf2b0c0:(kind==="sheep"?0xd8c8b8:0x9a7a55);
-  var mat=new THREE.MeshLambertMaterial({color:bodyCol});
-  var hmat=new THREE.MeshLambertMaterial({color:headCol});
+  var mat=new THREE.MeshLambertMaterial({map:noiseTexture(bodyCol)});
+  var hmat=new THREE.MeshLambertMaterial({map:noiseTexture(headCol)});
   var body=new THREE.Mesh(new THREE.BoxGeometry(0.95,0.62,0.58),mat);
   body.position.y=0.62;body.castShadow=true;g.add(body);
   var head=new THREE.Mesh(new THREE.BoxGeometry(0.46,0.44,0.44),hmat);
@@ -802,7 +944,28 @@ function makeAnimal(kind,x,z){
   if(kind==="pig"){var snout=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.2,0.26),
     new THREE.MeshLambertMaterial({color:0xe07890}));snout.position.set(0.95,0.72,0);g.add(snout)}
   if(kind==="sheep"){var wool=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.2,0.5),mat);
-    wool.position.set(0.68,1.05,0);g.add(wool)}
+    wool.position.set(0.68,1.05,0);wool.castShadow=true;g.add(wool);
+    var fleece=new THREE.Mesh(new THREE.BoxGeometry(1.04,0.72,0.68),mat);
+    fleece.position.y=0.64;fleece.castShadow=true;g.add(fleece)}
+  /* telinga + ekor + corak sapi */
+  [-0.2,0.2].forEach(function(ez){
+    var ear=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.16,0.06),hmat);
+    ear.position.set(0.58,1.04,ez);ear.rotation.x=ez>0?0.5:-0.5;g.add(ear);
+  });
+  var tail=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.08,0.08),hmat);
+  tail.position.set(-0.6,0.82,0);tail.rotation.z=kind==="cow"?-0.9:0.7;g.add(tail);
+  if(kind==="cow"){
+    var spotMat=new THREE.MeshLambertMaterial({map:noiseTexture(0x4a3826)});
+    [[0.15,0.78,0.3],[-0.25,0.55,-0.3],[0.68,0.92,0.12]].forEach(function(sp){
+      var spot=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.3,0.04),spotMat);
+      spot.position.set(sp[0],sp[1],sp[2]);g.add(spot);
+    });
+    [-0.3,0.3].forEach(function(hz){
+      var horn=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.08,0.22),
+        new THREE.MeshLambertMaterial({color:0xe8e0cc}));
+      horn.position.set(0.6,1.02,hz);g.add(horn);
+    });
+  }
   var legs=[];
   [[0.34,0.18],[0.34,-0.18],[-0.34,0.18],[-0.34,-0.18]].forEach(function(p){
     var leg=new THREE.Mesh(new THREE.BoxGeometry(0.17,0.36,0.17),hmat);
@@ -810,7 +973,8 @@ function makeAnimal(kind,x,z){
   });
   g.position.set(x,surfaceY(Math.floor(x),Math.floor(z))+1,z);
   scene.add(g);
-  return{g:g,legs:legs,yaw:Math.random()*6.28,t:Math.random()*4,moving:false,kind:kind};
+  return{g:g,legs:legs,yaw:Math.random()*6.28,t:Math.random()*4,moving:false,kind:kind,
+    hp:kind==="cow"?12:10,vx:0,vz:0,flash:0,body:body};
 }
 function spawnAnimals(){
   animals.forEach(function(a){scene.remove(a.g)});animals=[];
@@ -825,6 +989,10 @@ function spawnAnimals(){
 }
 function updateAnimals(dt,time){
   animals.forEach(function(a){
+    if(a.flash>0){a.flash-=dt;a.g.traverse(function(o){if(o.material&&o.material.emissive)o.material.emissive.setHex(a.flash>0?0x7a1414:0x000000)})}
+    if(a.vx||a.vz){a.g.position.x+=a.vx*dt;a.g.position.z+=a.vz*dt;
+      a.vx*=Math.max(0,1-dt*7);a.vz*=Math.max(0,1-dt*7);
+      if(Math.abs(a.vx)<0.05)a.vx=0;if(Math.abs(a.vz)<0.05)a.vz=0}
     a.t-=dt;
     if(a.t<=0){a.t=2+Math.random()*4;a.moving=Math.random()<0.65;a.yaw=Math.random()*Math.PI*2}
     if(a.moving){
@@ -839,7 +1007,9 @@ function updateAnimals(dt,time){
         }else a.yaw+=2.2;
       }else a.yaw+=2.2;
       a.legs.forEach(function(leg,i){leg.rotation.z=Math.sin(time*9+(i%2)*Math.PI)*0.55});
-    }else a.legs.forEach(function(leg){leg.rotation.z*=0.85});
+      a.body.position.y=0.62+Math.abs(Math.sin(time*9))*0.035;
+    }else{a.legs.forEach(function(leg){leg.rotation.z*=Math.max(0,1-dt*10)});
+      a.body.position.y+=(0.62-a.body.position.y)*Math.min(1,dt*8)}
     a.g.rotation.y=-a.yaw;
   });
 }
@@ -878,6 +1048,13 @@ function sfxHurt(){tone(220,0.16,0.18,"square",140)}
 function sfxBoom(){noiseBurst(0.7,220,"lowpass",0.6);tone(70,0.6,0.4,"sine",34)}
 function sfxFuse(){noiseBurst(0.5,4200,"highpass",0.1)}
 function sfxClick(){tone(700,0.05,0.08,"square")}
+function sfxPickup(){tone(660,0.08,0.12,"sine",1180)}
+function sfxHit(){noiseBurst(0.09,900,"lowpass",0.3);tone(160,0.09,0.14,"square",90)}
+function sfxEat(){noiseBurst(0.07,600,"lowpass",0.22);setTimeout(function(){noiseBurst(0.07,500,"lowpass",0.2)},130);
+  setTimeout(function(){tone(520,0.1,0.1,"sine",760)},280)}
+function sfxCraft(){tone(440,0.07,0.1,"triangle");setTimeout(function(){tone(660,0.09,0.1,"triangle")},80);
+  setTimeout(function(){tone(880,0.12,0.1,"triangle")},170)}
+function sfxZombie(){tone(95,0.5,0.1,"sawtooth",62)}
 
 /* ---------- State pemain & game ---------- */
 var state="title"; /* title | playing | paused | inventory | help | dead */
@@ -887,13 +1064,14 @@ var player={pos:new THREE.Vector3(W/2+0.5,20,D/2+0.5),vel:new THREE.Vector3(),
 var hotbar=[B.GRASS,B.DIRT,B.STONE,B.COBBLE,B.PLANKS,B.LOG,B.LEAVES,B.SAND,B.GLASS];
 var selected=0,inventory={},score=0,dayTime=0.10; /* 0=pagi, .5=senja, .75=tengah malam */
 var keys={},joyVec={x:0,y:0},touchMode=false;
+var lookYaw=0.6,lookPitch=-0.12; /* target mouse-look, kamera mengejar dengan smoothing halus */
 var breaking={active:false,x:0,y:0,z:0,progress:0};
 var placeHeld=false,placeTimer=0,breakHeld=false;
 var swingT=1,stepDist=0,fallStart=null,hungerTimer=0,regenTimer=0,cameraShake=0;
 var fuses=[]; /* TNT menyala {x,y,z,t,mesh} */
 var ALL_BLOCKS=[B.GRASS,B.DIRT,B.STONE,B.COBBLE,B.PLANKS,B.LOG,B.LEAVES,B.SAND,B.GLASS,B.BRICK,
   B.STONEBRICK,B.SANDSTONE,B.GRAVEL,B.LOG,B.PLANKS,B.BOOK,B.PUMPKIN,B.SNOW,B.ICE,B.GLOW,B.TNT,
-  B.COAL,B.IRON,B.GOLD,B.DIAMOND,B.FLOWER,B.TALLGRASS,B.BEDROCK];
+  B.COAL,B.IRON,B.GOLD,B.DIAMOND,B.FLOWER,B.TALLGRASS,B.BEDROCK,B.CRAFT];
 ALL_BLOCKS=ALL_BLOCKS.filter(function(v,i,a){return a.indexOf(v)===i});
 
 function findSpawn(){
@@ -907,7 +1085,8 @@ function findSpawn(){
 }
 function respawn(full){
   player.pos.copy(player.spawn);player.vel.set(0,0,0);
-  player.yaw=0.6;player.pitch=-0.08;player.fly=false;fallStart=null;
+  player.yaw=0.6;player.pitch=-0.08;lookYaw=0.6;lookPitch=-0.08;
+  player.fly=false;fallStart=null;
   if(full){player.health=20;player.hunger=20}
   updateBars();
 }
@@ -954,12 +1133,12 @@ function updatePlayer(dt){
   fwd=clamp(fwd,-1,1);str=clamp(str,-1,1);
   var sprint=keys.ShiftLeft||keys.ShiftRight;
   var swimming=inWater();
-  var speed=player.fly?11:(swimming?3.2:(sprint&&mode==="survival"||sprint?7.6:4.9));
+  var speed=player.fly?11.5:(swimming?3.4:(sprint?7.5:4.85));
   var sin=Math.sin(player.yaw),cos=Math.cos(player.yaw);
   var mx=(-sin*fwd+cos*str),mz=(-cos*fwd-sin*str);
   var len=Math.hypot(mx,mz);
   if(len>1){mx/=len;mz/=len}
-  var accel=player.onGround||player.fly||swimming?14:4.5;
+  var accel=player.fly?9:(swimming?8:(player.onGround?16:5.5)); /* akselerasi/deselerasi halus */
   player.vel.x+=(mx*speed-player.vel.x)*Math.min(1,accel*dt);
   player.vel.z+=(mz*speed-player.vel.z)*Math.min(1,accel*dt);
 
@@ -975,10 +1154,11 @@ function updatePlayer(dt){
     player.vel.y=clamp(player.vel.y,-3.4,3.6);
     fallStart=null;
   }else{
-    player.vel.y-=27*dt;
+    player.vel.y-=28*dt;
     player.vel.y=Math.max(player.vel.y,-46);
-    if((keys.Space||touchJump)&&player.onGround){
-      player.vel.y=9.2;player.onGround=false;
+    if(player.onGround)coyoteT=0.12;else coyoteT-=dt; /* coyote time: lompat tetap enak di tepi blok */
+    if((keys.Space||touchJump)&&(player.onGround||coyoteT>0)&&player.vel.y<=0.5){
+      player.vel.y=9.35;player.onGround=false;coyoteT=0;
     }
   }
   var wasGround=player.onGround,prevVy=player.vel.y;
@@ -1026,7 +1206,7 @@ function updatePlayer(dt){
     }
   }
 }
-var bobPhase=0,bobAmp=0,touchJump=false;
+var bobPhase=0,bobAmp=0,touchJump=false,coyoteT=0;
 
 function damage(amount,cause){
   if(mode!=="survival"||state!=="playing")return;
@@ -1041,10 +1221,11 @@ function damage(amount,cause){
 }
 
 /* ---------- Raycast voxel (DDA) ---------- */
+var _rayDir=new THREE.Vector3(),_rayOrigin=new THREE.Vector3();
 function raycast(maxDist){
-  var dir=new THREE.Vector3();
+  var dir=_rayDir;
   camera.getWorldDirection(dir);
-  var o=camera.position.clone();
+  var o=_rayOrigin.copy(camera.position);
   var x=Math.floor(o.x),y=Math.floor(o.y),z=Math.floor(o.z);
   var stepX=dir.x>0?1:-1,stepY=dir.y>0?1:-1,stepZ=dir.z>0?1:-1;
   var tdx=Math.abs(1/(dir.x||1e-9)),tdy=Math.abs(1/(dir.y||1e-9)),tdz=Math.abs(1/(dir.z||1e-9));
@@ -1079,7 +1260,7 @@ function setBlock(x,y,z,id,source){
 }
 function changeBlock(x,y,z,id){
   setBlock(x,y,z,id,"local");
-  buildMeshes();
+  rebuildAround(x,z,1); /* chunk ini + tetangga bila di perbatasan */
 }
 function explode(cx,cy,cz){
   sfxBoom();cameraShake=0.65;
@@ -1095,7 +1276,7 @@ function explode(cx,cy,cz){
     setBlock(x,y,z,B.AIR,"explosion");changed=true;
     if(Math.random()<0.4)spawnParticles(x+0.5,y+0.5,z+0.5,BLOCKS[b].color,4,4);
   }
-  if(changed)buildMeshes();
+  if(changed)rebuildAround(cx,cz,R+1);
   var pd=player.pos.distanceTo(new THREE.Vector3(cx+0.5,cy+0.5,cz+0.5));
   if(pd<5.5){
     var dir=player.pos.clone().sub(new THREE.Vector3(cx+0.5,cy+0.5,cz+0.5)).normalize();
@@ -1106,7 +1287,7 @@ function explode(cx,cy,cz){
 function igniteTNT(x,y,z,delay){
   if(getBlock(x,y,z)!==B.TNT)return;
   for(var i=0;i<fuses.length;i++)if(fuses[i].x===x&&fuses[i].y===y&&fuses[i].z===z)return;
-  setBlock(x,y,z,B.AIR,"tnt");buildMeshes();
+  setBlock(x,y,z,B.AIR,"tnt");rebuildAround(x,z,1);
   var tex=new THREE.CanvasTexture(tileCanvases.tnt_side);tex.magFilter=THREE.NearestFilter;tex.colorSpace=THREE.SRGBColorSpace;
   var mesh=new THREE.Mesh(new THREE.BoxGeometry(0.96,0.96,0.96),
     new THREE.MeshLambertMaterial({map:tex,emissive:0xffffff,emissiveIntensity:0}));
@@ -1130,14 +1311,16 @@ function breakBlock(hit){
   spawnParticles(hit.x+0.5,hit.y+0.5,hit.z+0.5,def.color,26,4.2);
   sfxBreak(def.sound);
   changeBlock(hit.x,hit.y,hit.z,B.AIR);
-  if(mode==="survival"){
-    var drop=def.drop;
-    inventory[drop]=(inventory[drop]||0)+1;score++;sfxPop();
-    updateHotbar();updateXP();
-  }
+  /* item drop melayang seperti Minecraft: dekati untuk mengambil (stack) */
+  spawnDrop(def.drop,hit.x+0.5,hit.y+0.55,hit.z+0.5,1);
+  if(id===B.LEAVES&&Math.random()<0.14)
+    spawnDrop(ITEM.APPLE,hit.x+0.5,hit.y+0.55,hit.z+0.5,1);
+  if(id===B.GRASS&&Math.random()<0.08)
+    spawnDrop(ITEM.STICK,hit.x+0.5,hit.y+0.55,hit.z+0.5,1);
 }
 function placeBlock(hit){
   var id=hotbar[selected];
+  if(isItem(id)){tryEat();return} /* klik kanan makanan = makan; alat tidak memasang blok */
   var x=hit.x+hit.nx,y=hit.y+hit.ny,z=hit.z+hit.nz;
   if(!inWorld(x,y,z))return;
   var existing=getBlock(x,y,z);
@@ -1162,13 +1345,17 @@ function updateBreaking(dt){
     highlight.visible=true;
     highlight.position.set(hit.x+0.5,hit.y+0.5,hit.z+0.5);
   }else highlight.visible=false;
+  if(breakHeld&&state==="playing"&&tryAttack()){
+    breaking.active=false;breaking.progress=0;crackMesh.visible=false;
+    return;
+  }
   if(breakHeld&&hit&&state==="playing"){
     var def=BLOCKS[hit.id];
     if(def.hard>1e8){crackMesh.visible=false;breaking.progress=0;return}
     if(!breaking.active||breaking.x!==hit.x||breaking.y!==hit.y||breaking.z!==hit.z){
       breaking={active:true,x:hit.x,y:hit.y,z:hit.z,progress:0};
     }
-    var need=mode==="creative"?0.14:def.hard;
+    var need=mode==="creative"?0.14:def.hard/toolSpeed(hit.id);
     breaking.progress+=dt/need;
     swingT=Math.min(swingT,0.55);
     if(Math.random()<dt*9)spawnParticles(hit.x+0.5,hit.y+0.5,hit.z+0.5,def.color,2,2.4);
@@ -1185,15 +1372,462 @@ function updateBreaking(dt){
   }
 }
 
+
+/* ============================================================
+   ITEM, ALAT, CRAFTING, DROP ITEM & MOB — rasa Minecraft
+   ============================================================ */
+var ITEM={STICK:101,PICK_W:102,AXE_W:103,SHOVEL_W:104,SWORD_W:105,
+  PICK_S:106,AXE_S:107,SHOVEL_S:108,SWORD_S:109,MEAT:110,APPLE:111};
+var ITEMS={};
+function defItem(id,name,kind,tier,food){ITEMS[id]={id:id,name:name,kind:kind,tier:tier||0,food:food||0}}
+defItem(ITEM.STICK,"Stik","stick");
+defItem(ITEM.PICK_W,"Beliung Kayu","pick",1);defItem(ITEM.AXE_W,"Kapak Kayu","axe",1);
+defItem(ITEM.SHOVEL_W,"Sekop Kayu","shovel",1);defItem(ITEM.SWORD_W,"Pedang Kayu","sword",1);
+defItem(ITEM.PICK_S,"Beliung Batu","pick",2);defItem(ITEM.AXE_S,"Kapak Batu","axe",2);
+defItem(ITEM.SHOVEL_S,"Sekop Batu","shovel",2);defItem(ITEM.SWORD_S,"Pedang Batu","sword",2);
+defItem(ITEM.MEAT,"Daging Panggang","food",0,7);
+defItem(ITEM.APPLE,"Apel","food",0,4);
+var ALL_ITEMS=[ITEM.STICK,ITEM.PICK_W,ITEM.AXE_W,ITEM.SHOVEL_W,ITEM.SWORD_W,
+  ITEM.PICK_S,ITEM.AXE_S,ITEM.SHOVEL_S,ITEM.SWORD_S,ITEM.MEAT,ITEM.APPLE];
+function isItem(id){return !!ITEMS[id]}
+function itemName(id){return BLOCKS[id]?BLOCKS[id].name:(ITEMS[id]?ITEMS[id].name:"?")}
+/* alat yang tepat untuk tiap blok */
+function blockToolKind(id){
+  if([B.STONE,B.COBBLE,B.BRICK,B.STONEBRICK,B.SANDSTONE,B.COAL,B.IRON,B.GOLD,B.DIAMOND,B.GLOW,B.ICE].indexOf(id)>=0)return "pick";
+  if([B.PLANKS,B.LOG,B.BOOK,B.PUMPKIN,B.CRAFT].indexOf(id)>=0)return "axe";
+  if([B.GRASS,B.DIRT,B.SAND,B.GRAVEL,B.SNOW].indexOf(id)>=0)return "shovel";
+  return null;
+}
+function heldItem(){var id=hotbar[selected];return ITEMS[id]||null}
+function toolSpeed(blockId){
+  var it=heldItem();if(!it||!it.kind)return 1;
+  if(it.kind===blockToolKind(blockId))return it.tier>=2?5.2:3.1;
+  return 1;
+}
+function attackDamage(){
+  var it=heldItem();if(!it)return 1;
+  if(it.kind==="sword")return it.tier>=2?7:5;
+  if(it.kind==="axe")return it.tier>=2?5:4;
+  if(it.kind==="pick"||it.kind==="shovel")return 3;
+  return 1;
+}
+/* ikon alat/makanan digambar prosedural (original) */
+function itemIcon(id){
+  var it=ITEMS[id],c=document.createElement("canvas");c.width=c.height=96;var g=c.getContext("2d");
+  g.imageSmoothingEnabled=false;
+  function R(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+  if(it.kind==="food"){
+    if(id===ITEM.APPLE){
+      R(28,30,40,44,"#c62828");R(22,38,52,30,"#d93a30");R(30,34,12,10,"#ff8a7a");
+      R(45,16,6,16,"#6b4f2a");R(51,12,20,10,"#4c9429");R(55,10,14,6,"#67b83b");
+    }else{
+      R(18,34,48,34,"#9a5a34");R(24,28,38,44,"#b06a3c");R(30,36,16,10,"#d99a68");
+      R(62,44,16,10,"#f2e8dc");R(74,40,12,18,"#faf4ea");
+    }
+    return c.toDataURL();
+  }
+  var head=it.tier>=2?"#8a8a8a":"#b08a4f",headD=it.tier>=2?"#5f5f5f":"#7d5f33",
+      headL=it.tier>=2?"#c9c9c9":"#d9b878";
+  g.save();g.translate(48,52);g.rotate(-0.72);
+  if(it.kind==="stick"){R(-5,-38,10,76,"#8a6a42");R(-5,-38,4,76,"#b08a4f");g.restore();return c.toDataURL()}
+  R(-4,-6,8,52,"#8a6a42");R(-4,-6,3,52,"#b08a4f"); /* gagang */
+  if(it.kind==="pick"){
+    R(-34,-30,68,12,head);R(-34,-30,68,4,headL);
+    R(-34,-30,10,26,headD);R(24,-30,10,26,headD);R(-30,-8,6,8,headD);R(24,-8,6,8,headD);
+  }else if(it.kind==="axe"){
+    R(2,-34,30,34,head);R(2,-34,30,6,headL);R(24,-30,10,26,headD);R(-6,-26,10,18,headD);
+  }else if(it.kind==="shovel"){
+    R(-13,-40,26,36,head);R(-13,-40,26,6,headL);R(-8,-8,16,8,headD);
+  }else if(it.kind==="sword"){
+    R(-6,-52,12,50,head);R(-6,-52,4,50,headL);R(-2,-58,6,8,headL);
+    R(-16,-4,32,7,"#6e522c");
+  }
+  g.restore();
+  return c.toDataURL();
+}
+
+/* ---------- Resep crafting ---------- */
+var RECIPES=[
+  {out:B.PLANKS,n:4,need:[[B.LOG,1]],note:"1 Batang Kayu → 4 Papan"},
+  {out:ITEM.STICK,n:4,need:[[B.PLANKS,2]],note:"2 Papan → 4 Stik"},
+  {out:B.CRAFT,n:1,need:[[B.PLANKS,4]],note:"4 Papan → Meja Crafting (bisa dipasang)"},
+  {out:ITEM.PICK_W,n:1,need:[[B.PLANKS,3],[ITEM.STICK,2]],note:"3 Papan + 2 Stik · gali batu lebih cepat"},
+  {out:ITEM.AXE_W,n:1,need:[[B.PLANKS,3],[ITEM.STICK,2]],note:"3 Papan + 2 Stik · tebang kayu lebih cepat"},
+  {out:ITEM.SHOVEL_W,n:1,need:[[B.PLANKS,1],[ITEM.STICK,2]],note:"1 Papan + 2 Stik · gali tanah/pasir lebih cepat"},
+  {out:ITEM.SWORD_W,n:1,need:[[B.PLANKS,2],[ITEM.STICK,1]],note:"2 Papan + 1 Stik · lawan zombie!"},
+  {out:ITEM.PICK_S,n:1,need:[[B.COBBLE,3],[ITEM.STICK,2]],note:"3 Cobblestone + 2 Stik · jauh lebih cepat"},
+  {out:ITEM.AXE_S,n:1,need:[[B.COBBLE,3],[ITEM.STICK,2]],note:"3 Cobblestone + 2 Stik"},
+  {out:ITEM.SHOVEL_S,n:1,need:[[B.COBBLE,1],[ITEM.STICK,2]],note:"1 Cobblestone + 2 Stik"},
+  {out:ITEM.SWORD_S,n:1,need:[[B.COBBLE,2],[ITEM.STICK,1]],note:"2 Cobblestone + 1 Stik · pedang terkuat"},
+  {out:B.STONEBRICK,n:4,need:[[B.STONE,4]],note:"4 Batu → 4 Bata Batu"},
+  {out:B.SANDSTONE,n:1,need:[[B.SAND,4]],note:"4 Pasir → 1 Batu Pasir"},
+  {out:B.BOOK,n:1,need:[[B.PLANKS,6]],note:"6 Papan → Rak Buku"},
+  {out:B.GLOW,n:2,need:[[B.COAL,1],[B.STONE,1]],note:"1 Batu Bara + 1 Batu → 2 Batu Bercahaya"}
+];
+function canCraft(r){
+  if(mode==="creative")return true;
+  return r.need.every(function(nd){return (inventory[nd[0]]||0)>=nd[1]});
+}
+function doCraft(r){
+  if(!canCraft(r))return;
+  if(mode!=="creative")r.need.forEach(function(nd){inventory[nd[0]]-=nd[1]});
+  inventory[r.out]=(inventory[r.out]||0)+r.n;
+  sfxCraft();score+=1;updateXP();updateHotbar();
+  showToast("Berhasil membuat "+itemName(r.out)+" ×"+r.n+" 🛠");
+  buildInventory(); /* segarkan angka & tombol */
+}
+var craftGrid=[0,0,0,0,0,0,0,0,0],craftBrush=B.LOG;
+var PATTERNS={};
+(function(){
+  var P=B.PLANKS,S=ITEM.STICK,C=B.COBBLE;
+  PATTERNS[B.PLANKS]=[B.LOG,0,0,0,0,0,0,0,0];
+  PATTERNS[ITEM.STICK]=[P,0,0,P,0,0,0,0,0];
+  PATTERNS[B.CRAFT]=[P,P,0,P,P,0,0,0,0];
+  PATTERNS[ITEM.PICK_W]=[P,P,P,0,S,0,0,S,0];
+  PATTERNS[ITEM.AXE_W]=[P,P,0,P,S,0,0,S,0];
+  PATTERNS[ITEM.SHOVEL_W]=[0,P,0,0,S,0,0,S,0];
+  PATTERNS[ITEM.SWORD_W]=[0,P,0,0,P,0,0,S,0];
+  PATTERNS[ITEM.PICK_S]=[C,C,C,0,S,0,0,S,0];
+  PATTERNS[ITEM.AXE_S]=[C,C,0,C,S,0,0,S,0];
+  PATTERNS[ITEM.SHOVEL_S]=[0,C,0,0,S,0,0,S,0];
+  PATTERNS[ITEM.SWORD_S]=[0,C,0,0,C,0,0,S,0];
+  PATTERNS[B.STONEBRICK]=[B.STONE,B.STONE,0,B.STONE,B.STONE,0,0,0,0];
+  PATTERNS[B.SANDSTONE]=[B.SAND,B.SAND,0,B.SAND,B.SAND,0,0,0,0];
+  PATTERNS[B.BOOK]=[P,P,P,P,P,P,0,0,0];
+  PATTERNS[B.GLOW]=[B.COAL,B.STONE,0,0,0,0,0,0,0];
+})();
+function trimPattern(g){
+  var rows=[0,1,2].map(function(r){return g.slice(r*3,r*3+3)});
+  rows=rows.filter(function(r){return r.some(function(v){return v})});
+  if(!rows.length)return [];
+  var c0=3,c1=-1;
+  rows.forEach(function(r){r.forEach(function(v,i){if(v){c0=Math.min(c0,i);c1=Math.max(c1,i)}})});
+  return rows.map(function(r){return r.slice(c0,c1+1)});
+}
+function matchCraftGrid(){
+  var grid=trimPattern(craftGrid);
+  if(!grid.length)return null;
+  for(var i=0;i<RECIPES.length;i++){
+    var r=RECIPES[i],pat=PATTERNS[r.out];
+    if(!pat)continue;
+    var variants=[trimPattern(pat),
+      trimPattern(pat.map(function(_,idx){return pat[Math.floor(idx/3)*3+(2-idx%3)]}))];
+    for(var v=0;v<variants.length;v++){
+      if(JSON.stringify(grid)===JSON.stringify(variants[v]))return r;
+    }
+  }
+  return null;
+}
+function gridNeeds(){
+  var need={};
+  craftGrid.forEach(function(id){if(id)need[id]=(need[id]||0)+1});
+  return need;
+}
+function canCraftGrid(r){
+  if(!r)return false;
+  if(mode==="creative")return true;
+  var need=gridNeeds();
+  return Object.keys(need).every(function(id){return (inventory[id]||0)>=need[id]});
+}
+function renderCraftGrid(){
+  var gridEl=$("craftGrid");if(!gridEl)return;
+  gridEl.innerHTML="";
+  craftGrid.forEach(function(id,i){
+    var cell=document.createElement("button");cell.className="craftCell";
+    cell.title=id?itemName(id)+" (klik kanan / klik lagi untuk kosongkan)":"Kotak kosong";
+    if(id)cell.innerHTML='<img alt="" src="'+iconFor(id)+'">';
+    cell.addEventListener("click",function(){
+      craftGrid[i]=(craftGrid[i]===craftBrush)?0:craftBrush;
+      sfxClick();renderCraftGrid();
+    });
+    cell.addEventListener("contextmenu",function(e){e.preventDefault();craftGrid[i]=0;renderCraftGrid()});
+    gridEl.appendChild(cell);
+  });
+  $("craftBrush").textContent="Bahan terpilih: "+itemName(craftBrush)+
+    (mode==="survival"?" (punya ×"+(inventory[craftBrush]||0)+")":"");
+  var r=matchCraftGrid(),res=$("craftResult");
+  res.className=canCraftGrid(r)?"ready":"";
+  res.innerHTML=r?'<img alt="" src="'+iconFor(r.out)+'"><span class="cnt">×'+r.n+"</span>":"";
+  res.title=r?(itemName(r.out)+" — klik untuk membuat"):"Susun pola yang benar untuk melihat hasil";
+}
+function doCraftGrid(){
+  var r=matchCraftGrid();
+  if(!r){showToast("Polanya belum cocok — lihat daftar resep di bawah 🛠");return}
+  if(!canCraftGrid(r)){showToast("Bahan belum cukup untuk "+itemName(r.out));return}
+  if(mode!=="creative"){
+    var need=gridNeeds();
+    Object.keys(need).forEach(function(id){inventory[id]-=need[id]});
+  }
+  inventory[r.out]=(inventory[r.out]||0)+r.n;
+  sfxCraft();score+=1;updateXP();updateHotbar();
+  showToast("Berhasil membuat "+itemName(r.out)+" ×"+r.n+" 🛠");
+  buildInventory();
+}
+$("craftResult").addEventListener("click",doCraftGrid);
+$("btnCraftClear").addEventListener("click",function(){
+  craftGrid=[0,0,0,0,0,0,0,0,0];sfxClick();renderCraftGrid();
+});
+function buildCrafting(){
+  renderCraftGrid();
+  var list=$("craftList");if(!list)return;list.innerHTML="";
+  RECIPES.forEach(function(r){
+    var row=document.createElement("div");row.className="craftRow";
+    var needTxt=r.need.map(function(nd){
+      var have=mode==="creative"?"∞":(inventory[nd[0]]||0);
+      return itemName(nd[0])+" "+have+"/"+nd[1];
+    }).join(" · ");
+    row.innerHTML='<img alt="" src="'+iconFor(r.out)+'"><div class="cInfo">'+
+      '<div class="cName">'+itemName(r.out)+" ×"+r.n+'</div>'+
+      '<div class="cNeed">'+r.note+"<br>Bahan: "+needTxt+"</div></div>";
+    var polaBtn=document.createElement("button");polaBtn.textContent="Pola";
+    polaBtn.title="Isi grid 3×3 dengan pola resep ini";
+    polaBtn.addEventListener("click",function(){
+      if(PATTERNS[r.out])craftGrid=PATTERNS[r.out].slice();
+      sfxClick();renderCraftGrid();
+      $("craftArea").scrollIntoView({behavior:"smooth",block:"center"});
+    });
+    row.appendChild(polaBtn);
+    var btn=document.createElement("button");btn.textContent="Buat";
+    btn.disabled=!canCraft(r);
+    btn.addEventListener("click",function(){doCraft(r)});
+    row.appendChild(btn);list.appendChild(row);
+  });
+}
+
+/* ---------- Item drop melayang (magnet ke pemain) ---------- */
+var drops=[],dropMatCache={};
+function dropMeshFor(id){
+  if(isItem(id)){
+    var tex=new THREE.CanvasTexture((function(){var img=new Image();img.src=itemIcon(id);return img})());
+    /* canvas langsung lebih aman daripada Image async */
+    var c=document.createElement("canvas");c.width=c.height=96;
+    var g=c.getContext("2d"),img2=new Image();
+    img2.onload=function(){g.drawImage(img2,0,0);tex.needsUpdate=true};
+    img2.src=itemIcon(id);
+    tex=new THREE.CanvasTexture(c);tex.magFilter=THREE.NearestFilter;tex.colorSpace=THREE.SRGBColorSpace;
+    var m=new THREE.Mesh(new THREE.PlaneGeometry(0.42,0.42),
+      new THREE.MeshLambertMaterial({map:tex,transparent:true,alphaTest:0.1,side:THREE.DoubleSide}));
+    return m;
+  }
+  if(!dropMatCache[id]){
+    var def=BLOCKS[id];
+    function tx(name){var t=new THREE.CanvasTexture(tileCanvases[name]);
+      t.magFilter=THREE.NearestFilter;t.colorSpace=THREE.SRGBColorSpace;return t}
+    var side=new THREE.MeshLambertMaterial({map:tx(def.side),alphaTest:0.4});
+    var top=new THREE.MeshLambertMaterial({map:tx(def.top),alphaTest:0.4});
+    dropMatCache[id]=[side,side,top,top,side,side];
+  }
+  var mesh=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.3,0.3),dropMatCache[id]);
+  mesh.castShadow=true;return mesh;
+}
+function spawnDrop(id,x,y,z,count){
+  if(drops.length>90){var old=drops.shift();scene.remove(old.mesh)}
+  var mesh=dropMeshFor(id);
+  mesh.position.set(x,y,z);scene.add(mesh);
+  drops.push({id:id,count:count||1,mesh:mesh,t:0,age:0,
+    vx:(Math.random()-0.5)*2.2,vy:2.6+Math.random()*1.4,vz:(Math.random()-0.5)*2.2});
+}
+var _dropTarget=new THREE.Vector3();
+function updateDrops(dt,time){
+  for(var i=drops.length-1;i>=0;i--){
+    var d=drops[i];d.t+=dt;d.age+=dt;
+    var pos=d.mesh.position;
+    _dropTarget.set(player.pos.x,player.pos.y+0.9,player.pos.z);
+    var dist=pos.distanceTo(_dropTarget);
+    if(state==="playing"&&d.age>0.35&&dist<2.4){
+      /* magnet: terbang ke pemain makin cepat */
+      var pull=14*(1-dist/2.6)+4;
+      d.vx+=((_dropTarget.x-pos.x)/Math.max(dist,0.01)*pull-d.vx)*Math.min(1,dt*7);
+      d.vy+=((_dropTarget.y-pos.y)/Math.max(dist,0.01)*pull-d.vy)*Math.min(1,dt*7);
+      d.vz+=((_dropTarget.z-pos.z)/Math.max(dist,0.01)*pull-d.vz)*Math.min(1,dt*7);
+      if(dist<0.72){
+        inventory[d.id]=(inventory[d.id]||0)+d.count;
+        score+=d.count;updateXP();updateHotbar();sfxPickup();
+        spawnParticles(pos.x,pos.y,pos.z,0x9fe870,6,2.2);
+        scene.remove(d.mesh);drops.splice(i,1);continue;
+      }
+    }else{
+      d.vy-=18*dt;
+      var floorY=surfaceY(Math.floor(pos.x),Math.floor(pos.z))+1.22;
+      if(pos.y+ d.vy*dt<floorY&&d.vy<0){pos.y=floorY;d.vy=0;d.vx*=0.8;d.vz*=0.8}
+    }
+    pos.x+=d.vx*dt;pos.y+=d.vy*dt;pos.z+=d.vz*dt;
+    d.mesh.rotation.y+=dt*2.4;
+    if(d.vy===0)pos.y+=Math.sin(time*3+d.t*2)*0.0016; /* melayang naik-turun halus */
+    if(d.age>240){scene.remove(d.mesh);drops.splice(i,1)}
+  }
+}
+function clearDrops(){drops.forEach(function(d){scene.remove(d.mesh)});drops=[]}
+
+/* ---------- Makan ---------- */
+var eatCooldown=0;
+function tryEat(){
+  var it=heldItem();
+  if(!it||it.kind!=="food"||eatCooldown>0)return false;
+  if(mode==="survival"&&(inventory[it.id]||0)<=0){showToast(itemName(it.id)+" habis");return true}
+  eatCooldown=0.7;swingT=0;sfxEat();
+  if(mode==="survival"){inventory[it.id]--;updateHotbar()}
+  player.hunger=Math.min(20,player.hunger+it.food);
+  if(player.health<20)player.health=Math.min(20,player.health+1);
+  updateBars();showToast("Nyam! "+it.name+" (perut +"+it.food+") 🍽");
+  return true;
+}
+
+/* ---------- Zombie malam hari ---------- */
+var zombies=[],zombieTimer=3,attackCooldown=0;
+function makeZombie(x,z){
+  var g=new THREE.Group();
+  var skin=new THREE.MeshLambertMaterial({map:noiseTexture(0x5a8a4a)});
+  var shirt=new THREE.MeshLambertMaterial({map:noiseTexture(0x2a6a7a)});
+  var pants=new THREE.MeshLambertMaterial({map:noiseTexture(0x3a3a6a)});
+  var torso=new THREE.Mesh(new THREE.BoxGeometry(0.58,0.72,0.32),shirt);
+  torso.position.y=1.06;torso.castShadow=true;g.add(torso);
+  var head=new THREE.Mesh(new THREE.BoxGeometry(0.48,0.48,0.48),skin);
+  head.position.y=1.68;head.castShadow=true;g.add(head);
+  var eyeMat=new THREE.MeshBasicMaterial({color:0xff3020});
+  [-0.12,0.12].forEach(function(ex){
+    var eye=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.06,0.03),eyeMat);
+    eye.position.set(ex,1.74,0.25);g.add(eye);
+  });
+  var mouth=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.06,0.03),
+    new THREE.MeshLambertMaterial({color:0x2a3a22}));
+  mouth.position.set(0,1.56,0.25);g.add(mouth);
+  var arms=[],legs=[];
+  [-0.42,0.42].forEach(function(ax){
+    var pivot=new THREE.Group();pivot.position.set(ax,1.34,0);
+    var arm=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.68,0.2),skin);
+    arm.position.y=-0.3;arm.castShadow=true;pivot.add(arm);
+    pivot.rotation.x=-1.45; /* tangan menjulur ke depan khas zombie */
+    g.add(pivot);arms.push(pivot);
+  });
+  [-0.16,0.16].forEach(function(lx){
+    var pivot=new THREE.Group();pivot.position.set(lx,0.72,0);
+    var leg=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.72,0.24),pants);
+    leg.position.y=-0.36;leg.castShadow=true;pivot.add(leg);
+    g.add(pivot);legs.push(pivot);
+  });
+  g.position.set(x,surfaceY(Math.floor(x),Math.floor(z))+1,z);
+  scene.add(g);
+  return{g:g,arms:arms,legs:legs,hp:20,vx:0,vz:0,flash:0,atkT:0,burnT:0,groanT:Math.random()*6};
+}
+function isNight(){return dayTime>0.60&&dayTime<0.90}
+function updateZombies(dt,time){
+  /* spawn malam hari di Survival */
+  zombieTimer-=dt;
+  if(zombieTimer<=0){
+    zombieTimer=3.5;
+    if(mode==="survival"&&state==="playing"&&isNight()&&zombies.length<5){
+      var ang=Math.random()*Math.PI*2,dist=14+Math.random()*8;
+      var zx=Math.floor(player.pos.x+Math.cos(ang)*dist);
+      var zz=Math.floor(player.pos.z+Math.sin(ang)*dist);
+      if(zx>2&&zz>2&&zx<W-3&&zz<D-3){
+        var zy=surfaceY(zx,zz),zb=getBlock(zx,zy,zz);
+        if(zb!==B.WATER&&zb!==B.LEAVES&&zy>WATER_Y){
+          zombies.push(makeZombie(zx+0.5,zz+0.5));
+          showToast("🧟 Zombie muncul! Bertahan sampai pagi!");
+          sfxZombie();
+        }
+      }
+    }
+  }
+  for(var i=zombies.length-1;i>=0;i--){
+    var z=zombies[i],pos=z.g.position;
+    if(z.flash>0){z.flash-=dt;z.g.traverse(function(o){
+      if(o.material&&o.material.emissive)o.material.emissive.setHex(z.flash>0?0x7a1414:0x000000)})}
+    /* terbakar saat pagi */
+    if(!isNight()&&dayTime>0.02&&dayTime<0.58){
+      z.burnT+=dt;
+      if(Math.random()<dt*22)spawnParticles(pos.x,pos.y+1.2,pos.z,0xff8a3a,3,2.6);
+      if(z.burnT>2.2){
+        spawnParticles(pos.x,pos.y+1,pos.z,0xff8a3a,26,4);
+        spawnDrop(ITEM.MEAT,pos.x,pos.y+0.8,pos.z,1);
+        scene.remove(z.g);zombies.splice(i,1);continue;
+      }
+    }else z.burnT=0;
+    z.groanT-=dt;
+    var dx=player.pos.x-pos.x,dz=player.pos.z-pos.z;
+    var distP=Math.hypot(dx,dz);
+    if(z.groanT<=0){z.groanT=5+Math.random()*7;if(distP<20)sfxZombie()}
+    if(state==="playing"&&mode==="survival"&&distP>1.25){
+      var sp=2.35;
+      var nx=pos.x+dx/distP*sp*dt,nz=pos.z+dz/distP*sp*dt;
+      var bx=Math.floor(nx),bz=Math.floor(nz);
+      if(bx>1&&bx<W-2&&bz>1&&bz<D-2){
+        var gy=surfaceY(bx,bz)+1;
+        if(gy-pos.y<=1.05){pos.x=nx;pos.z=nz;pos.y+=(gy-pos.y)*Math.min(1,dt*7)}
+      }
+    }
+    if(z.vx||z.vz){pos.x+=z.vx*dt;pos.z+=z.vz*dt;
+      z.vx*=Math.max(0,1-dt*7);z.vz*=Math.max(0,1-dt*7);
+      if(Math.abs(z.vx)<0.05)z.vx=0;if(Math.abs(z.vz)<0.05)z.vz=0}
+    z.g.rotation.y=Math.atan2(dx,dz);
+    var walk=(state==="playing"&&distP>1.25)?1:0;
+    z.legs.forEach(function(leg,li){leg.rotation.x=walk?Math.sin(time*6.5+li*Math.PI)*0.6:leg.rotation.x*0.9});
+    z.arms.forEach(function(arm,ai){arm.rotation.x=-1.45+Math.sin(time*3.2+ai*Math.PI)*0.09});
+    z.g.position.y+=Math.abs(Math.sin(time*6.5))*0.0018*walk;
+    /* menyerang pemain */
+    z.atkT-=dt;
+    if(state==="playing"&&mode==="survival"&&distP<1.5&&
+       Math.abs(player.pos.y-pos.y)<2&&z.atkT<=0){
+      z.atkT=0.95;
+      var kb=player.pos.clone().sub(pos).normalize();
+      player.vel.x+=kb.x*6;player.vel.z+=kb.z*6;player.vel.y+=3.2;
+      damage(2,"Diserang zombie 🧟");
+    }
+  }
+}
+function clearZombies(){zombies.forEach(function(z){scene.remove(z.g)});zombies=[]}
+
+/* ---------- Pukul hewan / zombie (klik kiri) ---------- */
+var _atkDir=new THREE.Vector3(),_toTarget=new THREE.Vector3();
+function tryAttack(){
+  if(state!=="playing"||attackCooldown>0)return false;
+  camera.getWorldDirection(_atkDir);
+  var best=null,bestDist=3.8;
+  function consider(ent,isZombie){
+    _toTarget.copy(ent.g.position);_toTarget.y+=0.9;
+    _toTarget.sub(camera.position);
+    var d=_toTarget.length();
+    if(d<bestDist&&_toTarget.normalize().dot(_atkDir)>0.82){
+      best={ent:ent,zombie:isZombie};bestDist=d;
+    }
+  }
+  zombies.forEach(function(z){consider(z,true)});
+  animals.forEach(function(a){consider(a,false)});
+  if(!best)return false;
+  attackCooldown=0.38;swingT=0;sfxHit();
+  var ent=best.ent,dmg=attackDamage();
+  ent.hp-=dmg;ent.flash=0.22;
+  ent.vx=_atkDir.x*6.5;ent.vz=_atkDir.z*6.5;
+  spawnParticles(ent.g.position.x,ent.g.position.y+0.9,ent.g.position.z,
+    best.zombie?0x5a8a4a:0xd94a4a,14,3.4);
+  if(ent.hp<=0){
+    var px=ent.g.position.x,py=ent.g.position.y+0.7,pz=ent.g.position.z;
+    spawnParticles(px,py,pz,0xffffff,22,4);
+    if(best.zombie){
+      zombies.splice(zombies.indexOf(ent),1);
+      spawnDrop(Math.random()<0.5?ITEM.MEAT:B.GLOW,px,py,pz,1);
+      score+=5;updateXP();showToast("Zombie kalah! +5 ⭐");
+    }else{
+      animals.splice(animals.indexOf(ent),1);
+      spawnDrop(ITEM.MEAT,px,py,pz,ent.kind==="cow"?2:1);
+      if(Math.random()<0.4)spawnDrop(ITEM.APPLE,px,py,pz,1);
+      score+=2;updateXP();
+    }
+    scene.remove(ent.g);sfxPop();
+  }
+  return true;
+}
+
 /* ---------- HUD ---------- */
 var iconCache={};
-function iconFor(id){if(!iconCache[id])iconCache[id]=blockIcon(id);return iconCache[id]}
+function iconFor(id){if(!iconCache[id])iconCache[id]=isItem(id)?itemIcon(id):blockIcon(id);return iconCache[id]}
 function buildHotbar(){
   var bar=$("hotbar");bar.innerHTML="";
   hotbar.forEach(function(id,i){
     var s=document.createElement("div");s.className="slot"+(i===selected?" sel":"");
     s.innerHTML='<img alt="" src="'+iconFor(id)+'"><span class="key">'+(i+1)+'</span><span class="cnt"></span>';
-    s.title=BLOCKS[id].name;
+    s.title=itemName(id);
     s.addEventListener("pointerdown",function(e){e.preventDefault();e.stopPropagation();selectSlot(i)});
     bar.appendChild(s);
   });
@@ -1205,7 +1839,7 @@ function updateHotbar(){
     slots[i].className="slot"+(i===selected?" sel":"");
     var img=slots[i].querySelector("img");
     if(img.getAttribute("src")!==iconFor(hotbar[i]))img.setAttribute("src",iconFor(hotbar[i]));
-    slots[i].title=BLOCKS[hotbar[i]].name;
+    slots[i].title=itemName(hotbar[i]);
     slots[i].querySelector(".cnt").textContent=
       mode==="survival"?String(inventory[hotbar[i]]||0):"";
   }
@@ -1213,7 +1847,7 @@ function updateHotbar(){
 var nameTimer=null;
 function selectSlot(i){
   selected=((i%9)+9)%9;updateHotbar();updateHand();
-  var el=$("blockName");el.textContent=BLOCKS[hotbar[selected]].name;el.style.opacity=1;
+  var el=$("blockName");el.textContent=itemName(hotbar[selected])+(mode==="survival"?" ×"+(inventory[hotbar[selected]]||0):"");el.style.opacity=1;
   clearTimeout(nameTimer);nameTimer=setTimeout(function(){el.style.opacity=0},1300);
 }
 var toastTimer=null;
@@ -1238,45 +1872,71 @@ function updateBars(){
 function updateXP(){$("xpFill").style.width=clamp((score%20)/20*100,0,100)+"%"}
 function buildInventory(){
   var grid=$("invGrid");grid.innerHTML="";
-  ALL_BLOCKS.forEach(function(id){
+  ALL_BLOCKS.concat(ALL_ITEMS).forEach(function(id){
     var d=document.createElement("div");d.className="invItem";
     var cnt=mode==="survival"?" ×"+(inventory[id]||0):"";
-    d.innerHTML='<img alt="" src="'+iconFor(id)+'"><div>'+BLOCKS[id].name+cnt+"</div>";
+    d.innerHTML='<img alt="" src="'+iconFor(id)+'"><div>'+itemName(id)+cnt+"</div>";
     d.addEventListener("click",function(){
-      hotbar[selected]=id;updateHotbar();updateHand();sfxClick();
-      showToast(BLOCKS[id].name+" → slot "+(selected+1));
-      closeInventory();
+      hotbar[selected]=id;craftBrush=id;updateHotbar();updateHand();sfxClick();
+      showToast(itemName(id)+" → slot "+(selected+1)+" · bahan crafting terpilih");
+      renderCraftGrid();
     });
     grid.appendChild(d);
   });
+  buildCrafting();
   $("invHint").textContent=mode==="survival"
-    ?"Klik blok untuk memasukkannya ke slot "+(selected+1)+". Angka = jumlah yang kamu punya."
-    :"Mode Kreatif: semua blok tak terbatas. Klik untuk masuk ke slot "+(selected+1)+".";
+    ?"Klik blok/alat: masuk slot "+(selected+1)+" dan jadi bahan crafting 3×3 di bawah. Angka = jumlah yang kamu punya. Tutup dengan E."
+    :"Mode Kreatif: semua blok & alat tak terbatas, crafting gratis. Klik untuk masuk ke slot "+(selected+1)+".";
 }
 
 /* tangan / blok yang dipegang */
 var handGroup=new THREE.Group();camera.add(handGroup);
 var handMesh=null;
 function updateHand(){
-  if(handMesh){handGroup.remove(handMesh);handMesh.geometry.dispose()}
-  var id=hotbar[selected],def=BLOCKS[id];
+  while(handGroup.children.length){var ch=handGroup.children.pop();
+    handGroup.remove(ch);if(ch.geometry)ch.geometry.dispose()}
+  handMesh=null;
+  var id=hotbar[selected];
+  /* lengan kotak seperti Minecraft */
+  var arm=new THREE.Mesh(new THREE.BoxGeometry(0.095,0.34,0.095),
+    new THREE.MeshLambertMaterial({map:noiseTexture(0xd9a066)}));
+  arm.position.set(0.045,-0.2,0.1);arm.rotation.set(0.65,0,-0.28);
+  handGroup.add(arm);
+  if(isItem(id)){
+    var c=document.createElement("canvas");c.width=c.height=96;
+    var g=c.getContext("2d"),img=new Image();
+    var tex=new THREE.CanvasTexture(c);
+    img.onload=function(){g.drawImage(img,0,0);tex.needsUpdate=true};
+    img.src=itemIcon(id);
+    tex.magFilter=THREE.NearestFilter;tex.colorSpace=THREE.SRGBColorSpace;
+    handMesh=new THREE.Mesh(new THREE.PlaneGeometry(0.36,0.36),
+      new THREE.MeshLambertMaterial({map:tex,transparent:true,alphaTest:0.08,side:THREE.DoubleSide}));
+    handMesh.position.set(0.02,0.03,-0.02);handMesh.rotation.set(-0.12,-0.35,0.1);
+    handGroup.add(handMesh);
+    handGroup.position.set(0.46,-0.44,-0.78);
+    handGroup.rotation.set(0.15,-0.5,0.05);
+    return;
+  }
+  var def=BLOCKS[id];
   function tex(name){var t=new THREE.CanvasTexture(tileCanvases[name]);
     t.magFilter=THREE.NearestFilter;t.colorSpace=THREE.SRGBColorSpace;
     t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());return t}
   var side=new THREE.MeshLambertMaterial({map:tex(def.side),alphaTest:0.4});
   var top=new THREE.MeshLambertMaterial({map:tex(def.top),alphaTest:0.4});
   var bot=new THREE.MeshLambertMaterial({map:tex(def.bottom),alphaTest:0.4});
-  handMesh=new THREE.Mesh(new THREE.BoxGeometry(0.17,0.17,0.17),[side,side,top,bot,side,side]);
+  handMesh=new THREE.Mesh(new THREE.BoxGeometry(0.19,0.19,0.19),[side,side,top,bot,side,side]);
   handGroup.add(handMesh);
   handGroup.position.set(0.46,-0.44,-0.78);
   handGroup.rotation.set(0.15,-0.5,0.05);
 }
 function updateHandAnim(dt){
-  swingT=Math.min(1,swingT+dt*3.4);
+  swingT=Math.min(1,swingT+dt*3.6);
   var sw=Math.sin(swingT*Math.PI);
-  var bobY=Math.sin(bobPhase*2)*0.018*bobAmp;
-  handGroup.position.set(0.46-sw*0.08,-0.44+bobY-sw*0.06,-0.78-sw*0.18);
-  handGroup.rotation.set(0.15-sw*0.9,-0.5-sw*0.35,0.05);
+  var bobY=Math.sin(bobPhase*2)*0.02*bobAmp;
+  var breathe=Math.sin(performance.now()*0.0016)*0.006;
+  var handX=Math.min(0.46,0.24*camera.aspect+0.1);
+  handGroup.position.set(handX-sw*0.1,-0.44+bobY+breathe-sw*0.07,-0.78-sw*0.2);
+  handGroup.rotation.set(0.15-sw*1.05,-0.5-sw*0.4,0.05-sw*0.25);
   handGroup.visible=(state==="playing");
 }
 
@@ -1304,6 +1964,7 @@ function showScreen(id){
 }
 function startGame(){
   ensureAudio();sfxClick();
+  lookYaw=player.yaw;lookPitch=player.pitch;
   state="playing";showScreen(null);
   $("hud").classList.remove("hidden");
   if(touchMode)$("touchUI").classList.remove("hidden");
@@ -1336,6 +1997,7 @@ function newWorld(seed){
   generateWorld(seed==null?Math.floor(Math.random()*1e9):seed);
   buildMeshes();spawnAnimals();
   player.spawn=findSpawn();score=0;inventory={};fuses.forEach(function(f){scene.remove(f.mesh)});fuses=[];
+  clearDrops();clearZombies();
   dayTime=0.10;respawn(true);updateXP();
   if(mode==="survival")setMode("survival");else syncModeButtons();
   autosaveWorld();
@@ -1376,7 +2038,7 @@ function loadWorldData(data){
   Object.keys(edits).forEach(function(k){
     var p=k.split(",").map(Number);setBlockRaw(p[0],p[1],p[2],edits[k]);
   });
-  buildMeshes();spawnAnimals();
+  buildMeshes();spawnAnimals();clearDrops();clearZombies();
   mode=data.mode==="survival"?"survival":"creative";
   if(Array.isArray(data.hotbar)&&data.hotbar.length===9)hotbar=data.hotbar;
   selected=clamp(data.selected||0,0,8);
@@ -1389,6 +2051,7 @@ function loadWorldData(data){
     player.hunger=data.player.hunger==null?20:data.player.hunger;
   }else respawn(true);
   player.vel.set(0,0,0);player.fly=false;
+  lookYaw=player.yaw;lookPitch=player.pitch;
   buildHotbar();selectSlot(selected);syncModeButtons();updateXP();updateBars();
 }
 
@@ -1419,7 +2082,7 @@ function tryLoadAutosave(){
     }
     data.edits=cleanEdits;
     if(!Array.isArray(data.hotbar)||data.hotbar.length!==9||
-       data.hotbar.some(function(id){return !BLOCKS[id]}))delete data.hotbar;
+       data.hotbar.some(function(id){return !BLOCKS[id]&&!ITEMS[id]}))delete data.hotbar;
     data.selected=(typeof data.selected==="number"&&isFinite(data.selected))
       ?clamp(Math.floor(data.selected),0,8):0;
     data.score=(typeof data.score==="number"&&isFinite(data.score)&&data.score>0)
@@ -1429,7 +2092,7 @@ function tryLoadAutosave(){
     if(!data.inventory||typeof data.inventory!=="object")data.inventory={};
     else Object.keys(data.inventory).forEach(function(k){
       var v=data.inventory[k];
-      if(!BLOCKS[k]||typeof v!=="number"||!isFinite(v)||v<0)delete data.inventory[k];
+      if((!BLOCKS[k]&&!ITEMS[k])||typeof v!=="number"||!isFinite(v)||v<0)delete data.inventory[k];
       else data.inventory[k]=Math.floor(v);
     });
     if(data.player){
@@ -1492,8 +2155,8 @@ function toggleFly(){
 }
 document.addEventListener("mousemove",function(e){
   if(state!=="playing"||document.pointerLockElement!==renderer.domElement)return;
-  player.yaw-=e.movementX*0.0023;
-  player.pitch=clamp(player.pitch-e.movementY*0.0023,-1.55,1.55);
+  lookYaw-=e.movementX*0.0023;
+  lookPitch=clamp(lookPitch-e.movementY*0.0023,-1.55,1.55);
 });
 renderer.domElement.addEventListener("mousedown",function(e){
   ensureAudio();
@@ -1535,8 +2198,8 @@ window.addEventListener("touchmove",function(e){
     var t=e.changedTouches[i];
     if(t.identifier===joyId)moveJoy(t);
     else if(t.identifier===lookId&&state==="playing"){
-      player.yaw-=(t.clientX-lookLast.x)*0.0052;
-      player.pitch=clamp(player.pitch-(t.clientY-lookLast.y)*0.0052,-1.55,1.55);
+      lookYaw-=(t.clientX-lookLast.x)*0.0052;
+      lookPitch=clamp(lookPitch-(t.clientY-lookLast.y)*0.0052,-1.55,1.55);
       lookLast={x:t.clientX,y:t.clientY};
     }
   }
@@ -1618,7 +2281,7 @@ function cycleGfx(){
   ensureAudio();
   gfxMode=gfxMode==="hd"?"sedang":(gfxMode==="sedang"?"ringan":"hd");
   applyQuality(true);sfxClick();
-  showToast(gfxMode==="hd"?"Grafis HD ✨ tekstur detail + bayangan lembut":
+  showToast(gfxMode==="hd"?"Grafis HD Ultra ✨ tekstur 128×128 + bayangan 4K + jarak pandang jauh":
     gfxMode==="sedang"?"Grafis Sedang — seimbang & lancar":"Grafis Ringan ⚡ paling lancar untuk HP lemah");
 }
 
@@ -1668,7 +2331,7 @@ $("fileInput").addEventListener("change",function(e){
   };
   reader.readAsText(f);e.target.value="";
 });
-var splashes=["Sekarang lebih HD! ✨","Juga bisa dimainkan di HP!","100% kotak!","Awas TNT! 🧨","Gali sampai berlian! 💎",
+var splashes=["Ultra HD 128×128! ✨","Sekarang ada crafting & zombie! 🧟","Buat beliung, gali berlian! 💎","Juga bisa dimainkan di HP!","100% kotak!","Awas TNT! 🧨","Gali sampai berlian! 💎",
   "Bangun rumah impianmu!","Ada babi & domba! 🐷","Jangan gali lurus ke bawah!","Mode terbang itu asyik! 🪽"];
 $("splash").textContent=splashes[Math.floor(Math.random()*splashes.length)];
 
@@ -1719,7 +2382,9 @@ function updateDayNight(dt){
   stars.material.opacity=night*0.95;
   moonGlow.material.opacity=night*0.55;
   stars.position.set(cx,0,cz);
-  if(cloudMat)cloudMat.emissiveIntensity=0.05+clamp(sun.intensity/2.3,0,1)*0.3;
+  if(cloudMat){var dayF=clamp(sun.intensity/2.3,0,1);
+    cloudMat.color.setRGB(0.25+0.75*dayF,0.28+0.72*dayF,0.38+0.62*dayF);
+    cloudMat.opacity=0.32+0.4*dayF}
   cloudGroup.children.forEach(function(cl){
     cl.position.x+=dt*0.55;
     if(cl.position.x>W+30)cl.position.x=-30;
@@ -1733,6 +2398,7 @@ function updateDayNight(dt){
 
 /* ---------- Loop utama ---------- */
 var lastT=performance.now(),fpsCount=0,fpsTime=0,fps=60,menuAngle=0,lastAdapt=0;
+var physAcc=0,prevPos=new THREE.Vector3(),renderPos=new THREE.Vector3();
 function frame(now){
   requestAnimationFrame(frame);
   try{
@@ -1740,14 +2406,14 @@ function frame(now){
     fpsCount++;fpsTime+=dt;
     if(fpsTime>=0.5){fps=Math.round(fpsCount/fpsTime);fpsCount=0;fpsTime=0}
     /* resolusi adaptif: turunkan pixelRatio bila FPS rendah, naikkan lagi bila longgar */
-    if(state==="playing"&&now-lastAdapt>3000){
+    if(state==="playing"&&now-lastAdapt>1600){
       lastAdapt=now;
       var prFloor=Math.min(GFX.prCap,GFX.prFloor);
-      if(fps<27&&dynPR>prFloor+0.01){
-        dynPR=Math.max(prFloor,dynPR-0.25);
+      if(fps<42&&dynPR>prFloor+0.01){
+        dynPR=Math.max(prFloor,dynPR-0.125);
         renderer.setPixelRatio(dynPR);renderer.setSize(window.innerWidth,window.innerHeight);
-      }else if(fps>57&&dynPR<Math.min(window.devicePixelRatio||1,GFX.prCap)-0.01){
-        dynPR=Math.min(window.devicePixelRatio||1,GFX.prCap,dynPR+0.25);
+      }else if(fps>58&&dynPR<Math.min(window.devicePixelRatio||1,GFX.prCap)-0.01){
+        dynPR=Math.min(window.devicePixelRatio||1,GFX.prCap,dynPR+0.125);
         renderer.setPixelRatio(dynPR);renderer.setSize(window.innerWidth,window.innerHeight);
       }
     }
@@ -1759,15 +2425,32 @@ function frame(now){
       handGroup.visible=false;
       updateAnimals(dt,now/1000);
     }else if(state==="playing"){
-      /* substep fisika supaya tidak tembus blok saat FPS rendah */
-      var steps=Math.max(1,Math.ceil(dt/0.0167)),sdt=dt/steps;
-      for(var s=0;s<steps;s++)updatePlayer(sdt);
+      /* kamera mengejar target mouse dengan smoothing eksponensial (responsif, tanpa jitter) */
+      var lookK=1-Math.exp(-dt*30);
+      var yawDiff=lookYaw-player.yaw;
+      yawDiff=Math.atan2(Math.sin(yawDiff),Math.cos(yawDiff));
+      player.yaw+=yawDiff*lookK;
+      player.pitch+=(lookPitch-player.pitch)*lookK;
+      /* fisika fixed-timestep 120Hz + interpolasi render = mulus di refresh rate berapa pun */
+      physAcc=Math.min(physAcc+dt,0.12);
+      var step=1/120,guard=0;
+      prevPos.copy(player.pos);
+      while(physAcc>=step&&guard<16){
+        prevPos.copy(player.pos);
+        updatePlayer(step);
+        physAcc-=step;guard++;
+      }
+      renderPos.copy(prevPos).lerp(player.pos,clamp(physAcc/step,0,1));
+      attackCooldown=Math.max(0,attackCooldown-dt);
+      eatCooldown=Math.max(0,eatCooldown-dt);
       updateBreaking(dt);
       updateAnimals(dt,now/1000);
+      updateDrops(dt,now/1000);
+      updateZombies(dt,now/1000);
       var bobY=Math.sin(bobPhase*2)*0.045*bobAmp;
       cameraShake=Math.max(0,cameraShake-dt*1.7);
       var shX=(Math.random()-0.5)*cameraShake*0.14,shY=(Math.random()-0.5)*cameraShake*0.14;
-      camera.position.set(player.pos.x,player.pos.y+EYE+bobY,player.pos.z);
+      camera.position.set(renderPos.x,renderPos.y+EYE+bobY,renderPos.z);
       camera.rotation.order="YXZ";
       camera.rotation.y=player.yaw+shX;
       camera.rotation.x=player.pitch+shY;
@@ -1778,13 +2461,15 @@ function frame(now){
       $("debug").textContent=
         "Tukang Dunia · "+(mode==="creative"?"Kreatif":"Survival")+(player.fly?" · Terbang 🪽":"")+"\n"+
         "XYZ: "+player.pos.x.toFixed(1)+" / "+player.pos.y.toFixed(1)+" / "+player.pos.z.toFixed(1)+"\n"+
-        "FPS: "+fps+" · Grafis "+GFX.label.replace(/[^A-Za-z]/g,"")+" · Blok: "+score+(mode==="survival"?"":" · E inventory");
+        "FPS: "+fps+" · Grafis "+GFX.label.replace(/[^A-Za-z ]/g,"")+" · Skor: "+score+(isNight()?" · 🌙":" · ☀")+(zombies.length?" · 🧟×"+zombies.length:"");
     }else{
       updateHandAnim(0);
     }
     updateFuses(state==="playing"?dt:0);
     updateParticles(dt);
-    if(waterMesh){waterMesh.position.y=Math.sin(now*0.0016)*0.03;waterMat.opacity=GFX.waterOpacity+Math.sin(now*0.0011)*0.035}
+    waterMat.opacity=GFX.waterOpacity+Math.sin(now*0.0011)*0.035;
+    var waterBobY=Math.sin(now*0.0016)*0.03;
+    for(var ck in chunkMeshes)chunkMeshes[ck].wa.position.y=waterBobY;
     updateDayNight(dt);
     renderer.render(scene,camera);
   }catch(err){
